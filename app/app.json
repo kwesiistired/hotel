@@ -1,0 +1,1 @@
+{ "expo": { "name": "Hotel MS", "slug": "hotel-ms", "version": "1.0.0", "web": { "bundler": "metro", "output": "single", "favicon": "assets/favicon.png" } } }
