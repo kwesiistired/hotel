@@ -39,7 +39,7 @@ export function RestoreView({ data, act }) {
       {snapshots.length ? (
         <div className="card">
           <div className="data-table-wrap">
-            <table className="data-table">
+            <table className="data-table responsive-table">
               <thead>
                 <tr>
                   <th>Snapshot</th>
@@ -51,19 +51,19 @@ export function RestoreView({ data, act }) {
               <tbody>
                 {snapshots.map((snap) => (
                   <tr key={snap.id}>
-                    <td>
+                    <td data-label="Snapshot">
                       <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                         <History size={16} color="var(--accent)" />
                         <span style={{ fontWeight: 600 }}>Snapshot #{snap.id}</span>
                       </div>
                     </td>
-                    <td>
+                    <td data-label="Scope">
                       <span className="pill pill-accent">Permissions Table</span>
                     </td>
-                    <td style={{ fontFamily: 'var(--font-mono)', fontSize: 12, color: 'var(--mute)' }}>
+                    <td data-label="Created" style={{ fontFamily: 'var(--font-mono)', fontSize: 12, color: 'var(--mute)' }}>
                       {formatDateTime(snap.created_at)}
                     </td>
-                    <td style={{ textAlign: 'right' }}>
+                    <td data-no-label="true" style={{ textAlign: 'right' }}>
                       <button
                         type="button"
                         className="btn btn-ghost btn-sm"

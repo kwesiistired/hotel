@@ -18,6 +18,8 @@ export function ThemeProvider({ children }) {
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#151311' : '#f6f2ea');
     try {
       window.localStorage.setItem('maison-h-theme', theme);
     } catch {
@@ -47,7 +49,7 @@ export function ThemeButton() {
       title={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
     >
       {theme === 'light' ? <Moon size={14} /> : <Sun size={14} />}
-      <span>{theme === 'light' ? 'Dusk' : 'Daylight'}</span>
+      <span className="topbar-action-label">{theme === 'light' ? 'Dusk' : 'Daylight'}</span>
     </button>
   );
 }

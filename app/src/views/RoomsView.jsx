@@ -23,6 +23,12 @@ export function RoomsView({ data, act }) {
   const [typeFilter, setTypeFilter] = useState('all');
   const [query, setQuery] = useState('');
   const [selectedRoomId, setSelectedRoomId] = useState(() => rooms[0]?.id || null);
+  const [mobileSheetOpen, setMobileSheetOpen] = useState(false);
+
+  const selectRoom = (roomId) => {
+    setSelectedRoomId(roomId);
+    setMobileSheetOpen(true);
+  };
 
   // Booking Inspector state
   const today = new Date().toISOString().slice(0, 10);
@@ -293,7 +299,7 @@ export function RoomsView({ data, act }) {
           ) : viewMode === 'table' ? (
             <div className="card">
               <div className="data-table-wrap">
-                <table className="data-table">
+                <table className="data-table responsive-table">
                   <thead>
                     <tr>
                       <th>Room</th>
@@ -310,21 +316,21 @@ export function RoomsView({ data, act }) {
                       return (
                         <tr
                           key={room.id}
-                          onClick={() => setSelectedRoomId(room.id)}
+                          onClick={() => selectRoom(room.id)}
                           style={{
                             cursor: 'pointer',
                             background: isSelected ? 'var(--accent-soft)' : undefined,
                           }}
                         >
-                          <td style={{ fontFamily: 'var(--font-serif)', fontSize: 18, fontWeight: 500 }}>
+                          <td data-label="Room" style={{ fontFamily: 'var(--font-serif)', fontSize: 18, fontWeight: 500 }}>
                             {room.number}
                           </td>
-                          <td style={{ color: 'var(--mute)' }}>
+                          <td data-label="Floor" style={{ color: 'var(--mute)' }}>
                             {floorOf(room.number) ? `Floor ${floorOf(room.number)}` : 'Ground'}
                           </td>
-                          <td style={{ textTransform: 'capitalize', fontWeight: 500 }}>{room.type}</td>
-                          <td style={{ fontFamily: 'var(--font-mono)' }}>${room.price}</td>
-                          <td>
+                          <td data-label="Category" style={{ textTransform: 'capitalize', fontWeight: 500 }}>{room.type}</td>
+                          <td data-label="Rate / Night" style={{ fontFamily: 'var(--font-mono)' }}>${room.price}</td>
+                          <td data-label="Status">
                             <span className={`pill ${statusPillClass(room.status)}`}>
                               <span
                                 className="pill-dot"
@@ -333,16 +339,16 @@ export function RoomsView({ data, act }) {
                               {statusLabel(room.status)}
                             </span>
                           </td>
-                          <td style={{ textAlign: 'right' }}>
+                          <td data-no-label="true" style={{ textAlign: 'right' }}>
                             <button
                               type="button"
                               className={`btn btn-sm ${isSelected ? 'btn-accent' : 'btn-ghost'}`}
                               onClick={(e) => {
                                 e.stopPropagation();
-                                setSelectedRoomId(room.id);
+                                selectRoom(room.id);
                               }}
                             >
-                              {isSelected ? 'Selected' : 'Inspect'}
+                              {isSelected ? 'Inspect' : 'Select'}
                             </button>
                           </td>
                         </tr>
@@ -397,7 +403,7 @@ export function RoomsView({ data, act }) {
                           <button
                             key={room.id}
                             type="button"
-                            onClick={() => setSelectedRoomId(room.id)}
+                            onClick={() => selectRoom(room.id)}
                             className={`room-tile ${isSelected ? 'selected' : ''}`}
                           >
                             <div
@@ -464,8 +470,15 @@ export function RoomsView({ data, act }) {
           )}
         </div>
 
-        {/* Right: Sticky Reservation Inspector */}
-        <aside className="inspector-sticky">
+        {/* Right: Sticky Reservation Inspector (Bottom sheet on mobile/tablet) */}
+        {mobileSheetOpen ? (
+          <div
+            className="mobile-sheet-backdrop"
+            onClick={() => setMobileSheetOpen(false)}
+            aria-hidden="true"
+          />
+        ) : null}
+        <aside className={`inspector-sticky room-inspector-sheet ${mobileSheetOpen ? '' : 'closed'}`}>
           {selectedRoom ? (
             <div className="card card-pad">
               <div
@@ -474,14 +487,26 @@ export function RoomsView({ data, act }) {
                   justifyContent: 'space-between',
                   alignItems: 'center',
                   marginBottom: 14,
+                  gap: 8,
                 }}
               >
                 <span className="eyebrow" style={{ margin: 0 }}>
                   Room Dossier · {floorOf(selectedRoom.number) ? `Floor ${floorOf(selectedRoom.number)}` : 'Ground'}
                 </span>
-                <span className={`pill ${statusPillClass(selectedRoom.status)}`}>
-                  {statusLabel(selectedRoom.status)}
-                </span>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                  <span className={`pill ${statusPillClass(selectedRoom.status)}`}>
+                    {statusLabel(selectedRoom.status)}
+                  </span>
+                  <button
+                    type="button"
+                    className="btn btn-ghost btn-sm mobile-close-btn"
+                    onClick={() => setMobileSheetOpen(false)}
+                    aria-label="Close room dossier"
+                    style={{ padding: '4px 8px', minHeight: 30 }}
+                  >
+                    <X size={15} />
+                  </button>
+                </div>
               </div>
 
               <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', marginBottom: 6 }}>

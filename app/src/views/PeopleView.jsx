@@ -173,7 +173,7 @@ export function PeopleView({ data, act }) {
             filteredActive.length ? (
               <div className="card">
                 <div className="data-table-wrap">
-                  <table className="data-table">
+                  <table className="data-table responsive-table">
                     <thead>
                       <tr>
                         <th>Member</th>
@@ -191,10 +191,10 @@ export function PeopleView({ data, act }) {
                         return (
                           <React.Fragment key={person.id}>
                             <tr>
-                              <td>
+                              <td data-label="Member">
                                 <div style={{ display: 'flex', alignItems: 'center', gap: 11 }}>
                                   <div className="avatar-circle">{initials(person.full_name)}</div>
-                                  <div>
+                                  <div style={{ textAlign: 'left' }}>
                                     <div style={{ fontWeight: 600 }}>
                                       {person.full_name}
                                       {isSelf ? (
@@ -207,11 +207,11 @@ export function PeopleView({ data, act }) {
                                   </div>
                                 </div>
                               </td>
-                              <td>
+                              <td data-label="Role">
                                 <span className={`pill ${rolePillClass(roleName)}`}>{roleName}</span>
                               </td>
                               {canManageStaff ? (
-                                <td style={{ textAlign: 'right' }}>
+                                <td data-no-label="true" style={{ textAlign: 'right' }}>
                                   <div style={{ display: 'inline-flex', gap: 6 }}>
                                     {isAdmin ? (
                                       <button
@@ -252,7 +252,7 @@ export function PeopleView({ data, act }) {
                             </tr>
                             {editingUserId === person.id ? (
                               <tr>
-                                <td colSpan={3} style={{ background: 'var(--bg)' }}>
+                                <td data-no-label="true" colSpan={3} style={{ background: 'var(--bg)' }}>
                                   <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
                                     <span style={{ fontSize: 12, color: 'var(--mute)', fontWeight: 600 }}>
                                       Reassign role:
@@ -291,7 +291,7 @@ export function PeopleView({ data, act }) {
           ) : filteredDeleted.length ? (
             <div className="card">
               <div className="data-table-wrap">
-                <table className="data-table">
+                <table className="data-table responsive-table">
                   <thead>
                     <tr>
                       <th>Archived User</th>
@@ -303,17 +303,17 @@ export function PeopleView({ data, act }) {
                   <tbody>
                     {filteredDeleted.map((person) => (
                       <tr key={person.id}>
-                        <td>
+                        <td data-label="User">
                           <div style={{ fontWeight: 600 }}>{person.full_name}</div>
                           <div style={{ fontSize: 12, color: 'var(--mute)' }}>{person.email}</div>
                         </td>
-                        <td>
+                        <td data-label="Former Role">
                           <span className={`pill ${rolePillClass(person.role)}`}>
                             {person.role || 'unknown'}
                           </span>
                         </td>
-                        <td style={{ fontSize: 13 }}>{person.deleted_by_name}</td>
-                        <td style={{ fontFamily: 'var(--font-mono)', fontSize: 11.5, color: 'var(--mute)' }}>
+                        <td data-label="Archived By" style={{ fontSize: 13 }}>{person.deleted_by_name}</td>
+                        <td data-label="Timestamp" style={{ fontFamily: 'var(--font-mono)', fontSize: 11.5, color: 'var(--mute)' }}>
                           {formatDateTime(person.deleted_at)}
                         </td>
                       </tr>

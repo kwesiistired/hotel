@@ -109,7 +109,7 @@ export function BookingsView({ data }) {
       {filtered.length ? (
         <div className="card">
           <div className="data-table-wrap">
-            <table className="data-table">
+            <table className="data-table responsive-table">
               <thead>
                 <tr>
                   <th>Room</th>
@@ -124,7 +124,7 @@ export function BookingsView({ data }) {
               <tbody>
                 {filtered.map((b) => (
                   <tr key={b.id}>
-                    <td>
+                    <td data-label="Room">
                       <div style={{ fontFamily: 'var(--font-serif)', fontSize: 18, fontWeight: 500 }}>
                         {b.roomNumber}
                       </div>
@@ -132,13 +132,13 @@ export function BookingsView({ data }) {
                         {b.roomType}
                       </div>
                     </td>
-                    <td>
+                    <td data-label="Stay Window">
                       <div style={{ fontFamily: 'var(--font-mono)', fontSize: 12.5 }}>
                         {b.check_in} → {b.check_out}
                       </div>
                     </td>
                     {data.me.role !== 'guest' ? (
-                      <td>
+                      <td data-label="Guest">
                         {b.guestName ? (
                           <>
                             <div style={{ fontWeight: 600 }}>{b.guestName}</div>
@@ -151,16 +151,16 @@ export function BookingsView({ data }) {
                         )}
                       </td>
                     ) : null}
-                    <td>
+                    <td data-label="Nights">
                       {b.nights} {b.nights === 1 ? 'night' : 'nights'}
                     </td>
-                    <td style={{ fontFamily: 'var(--font-serif)', fontSize: 18 }}>
+                    <td data-label="Total" style={{ fontFamily: 'var(--font-serif)', fontSize: 18 }}>
                       {b.total !== null ? `$${b.total}` : '—'}
                     </td>
-                    <td>
+                    <td data-label="Status">
                       <span className="pill pill-sage">{b.status}</span>
                     </td>
-                    <td style={{ fontFamily: 'var(--font-mono)', fontSize: 11.5, color: 'var(--mute)' }}>
+                    <td data-label="Logged" style={{ fontFamily: 'var(--font-mono)', fontSize: 11.5, color: 'var(--mute)' }}>
                       {formatDateTime(b.created_at)}
                     </td>
                   </tr>

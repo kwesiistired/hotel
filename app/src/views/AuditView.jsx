@@ -93,7 +93,7 @@ export function AuditView({ data }) {
       {filtered.length ? (
         <div className="card">
           <div className="data-table-wrap">
-            <table className="data-table">
+            <table className="data-table responsive-table">
               <thead>
                 <tr>
                   <th>Event</th>
@@ -104,16 +104,16 @@ export function AuditView({ data }) {
               <tbody>
                 {filtered.map((entry) => (
                   <tr key={entry.id}>
-                    <td>
+                    <td data-label="Event">
                       <span className={`pill ${pillClassForAction(entry.action)}`}>
                         {entry.action}
                       </span>
                     </td>
-                    <td style={{ color: 'var(--ink-soft)' }}>
+                    <td data-label="Detail" style={{ color: 'var(--ink-soft)' }}>
                       {entry.detail ||
                         (entry.target ? `Target ${String(entry.target).slice(0, 12)}…` : '—')}
                     </td>
-                    <td style={{ fontFamily: 'var(--font-mono)', fontSize: 12, color: 'var(--mute)' }}>
+                    <td data-label="Recorded" style={{ fontFamily: 'var(--font-mono)', fontSize: 12, color: 'var(--mute)' }}>
                       {formatDateTime(entry.at)}
                     </td>
                   </tr>

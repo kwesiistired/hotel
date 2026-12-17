@@ -152,7 +152,7 @@ function Workspace({ onLogout }) {
             </div>
           </button>
 
-          <nav className="nav-pills" aria-label="Primary navigation">
+          <nav className="nav-pills desktop-nav" aria-label="Primary navigation">
             {navItems.map((item) => {
               const Icon = item.icon;
               const isActive = activeItem.key === item.key;
@@ -176,10 +176,11 @@ function Workspace({ onLogout }) {
               className="btn btn-ghost btn-sm"
               onClick={handleRefresh}
               disabled={refreshing}
+              aria-label="Refresh live data"
               title="Refresh live data"
             >
-              <RefreshCw size={13} />
-              <span>{refreshing ? 'Syncing…' : 'Refresh'}</span>
+              <RefreshCw size={14} />
+              <span className="topbar-action-label">{refreshing ? 'Syncing…' : 'Refresh'}</span>
             </button>
 
             <ThemeButton />
@@ -199,14 +200,35 @@ function Workspace({ onLogout }) {
               aria-label="Sign out"
               title="Sign out"
             >
-              <LogOut size={13} />
-              <span>Sign out</span>
+              <LogOut size={14} />
+              <span className="topbar-action-label">Sign out</span>
             </button>
           </div>
         </div>
       </header>
 
       <main className="workspace-main">{views[activeItem.key]}</main>
+
+      <nav className="mobile-bottom-nav" aria-label="Mobile navigation">
+        {navItems.map((item) => {
+          const Icon = item.icon;
+          const isActive = activeItem.key === item.key;
+          return (
+            <button
+              key={item.key}
+              type="button"
+              onClick={() => {
+                setTab(item.key);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              className={`mobile-nav-btn ${isActive ? 'active' : ''}`}
+            >
+              <Icon size={18} />
+              <span>{item.label}</span>
+            </button>
+          );
+        })}
+      </nav>
     </div>
   );
 }

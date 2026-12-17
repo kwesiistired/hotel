@@ -93,7 +93,7 @@ export function TasksView({ data, act }) {
       {visible.length ? (
         <div className="card">
           <div className="data-table-wrap">
-            <table className="data-table">
+            <table className="data-table responsive-table">
               <thead>
                 <tr>
                   <th>Room</th>
@@ -105,10 +105,11 @@ export function TasksView({ data, act }) {
               <tbody>
                 {visible.map((t) => (
                   <tr key={t.id}>
-                    <td style={{ fontFamily: 'var(--font-serif)', fontSize: 18, fontWeight: 500 }}>
+                    <td data-label="Room" style={{ fontFamily: 'var(--font-serif)', fontSize: 18, fontWeight: 500 }}>
                       {t.rooms?.number || t.room_id}
                     </td>
                     <td
+                      data-label="Task"
                       style={{
                         textDecoration: t.done ? 'line-through' : 'none',
                         color: t.done ? 'var(--mute)' : 'var(--ink)',
@@ -117,12 +118,12 @@ export function TasksView({ data, act }) {
                     >
                       {t.task}
                     </td>
-                    <td>
+                    <td data-label="Status">
                       <span className={`pill ${t.done ? 'pill-sage' : 'pill-amber'}`}>
                         {t.done ? 'Completed' : 'Pending'}
                       </span>
                     </td>
-                    <td style={{ textAlign: 'right' }}>
+                    <td data-no-label="true" style={{ textAlign: 'right' }}>
                       {t.done ? (
                         <span style={{ fontSize: 12, color: 'var(--sage)', fontWeight: 600 }}>Done</span>
                       ) : (

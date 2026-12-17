@@ -113,9 +113,10 @@ export function AuthView({ onLogin }) {
           </div>
         </div>
 
-        <div style={{ maxWidth: 520, margin: '48px 0' }}>
+        <div className="auth-showcase-body">
           {/* Minimalist Architectural Arch Motif */}
           <svg
+            className="auth-showcase-arch"
             width="92"
             height="58"
             viewBox="0 0 92 58"
@@ -159,15 +160,7 @@ export function AuthView({ onLogin }) {
           </p>
         </div>
 
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))',
-            gap: 16,
-            paddingTop: 24,
-            borderTop: '1px solid rgba(246, 242, 234, 0.12)',
-          }}
-        >
+        <div className="auth-specs">
           {[
             ['Argon2id + Pepper', 'Server-only credential hashing'],
             ['AES-256-GCM 2FA', 'RFC 6238 authenticator lock'],
@@ -183,7 +176,7 @@ export function AuthView({ onLogin }) {
 
       {/* Right Form Pane */}
       <main className="auth-form-pane">
-        <div style={{ position: 'absolute', top: 20, right: 24 }}>
+        <div className="auth-theme-btn" style={{ position: 'absolute', top: 20, right: 24 }}>
           <ThemeButton />
         </div>
 
